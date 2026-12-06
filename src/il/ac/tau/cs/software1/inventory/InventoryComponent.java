@@ -12,27 +12,30 @@ public class InventoryComponent implements IComponent {
 	private static final Vector2 INVENTORY_POSITION = new Vector2(-100.0f, -100.0f);
 
 	private static final float INITIAL_MAX_WEIGHT = 10.0f;
-
-	// TODO: add the fields:
-	//       - an Inventory, initialized to a new NaiveInventory
-	//       - a float maxWeight, initialized to INITIAL_MAX_WEIGHT
+	private Inventory inventory = new NaiveInventory();
+	private float maxWeight = INITIAL_MAX_WEIGHT;
 
 	public Inventory getInventory() {
-		// TODO: implement
+		if (inventory != null) {
+			return inventory;
+		}
 		return null;
 	}
 
 	public Vector2 getInventoryPosition() {
-		// TODO: implement (return the constant)
+		if (INVENTORY_POSITION != null) {
+			return INVENTORY_POSITION;
+		}
 		return null;
 	}
 
 	public float getMaxWeight() {
-		// TODO: implement
-		return 0.f;
+		if (maxWeight != 0.f) {
+			return maxWeight;
+		}
+	    return 0.f;
 	}
 
 	public void setMaxWeight(float maxWeight) {
-		// TODO: implement
-	}
+		this.maxWeight = maxWeight;	}
 }

@@ -5,36 +5,53 @@ package il.ac.tau.cs.software1.inventory;
  */
 public class NaiveInventory implements Inventory {
 
-	private static final int INITIAL_CAPACITY = 100;
+    private static final int INITIAL_CAPACITY = 100;
+    private Collectible[] items;
+    private int count;
 
-	// TODO: add the fields:
-	//       - an array of Collectibles (it may be larger than the number of items actually stored)
-	//       - an int that counts how many items are actually stored
+    public NaiveInventory() {
+        items = new Collectible[INITIAL_CAPACITY];
+        count = 0;
+    }
 
-	public NaiveInventory() {
-		// TODO: implement
-	}
+    @Override
+    public void collect(Collectible collectible){
+        if (count == items.length) {
+            Collectible[] expanded = new Collectible[items.length * 2];
+            for (int i = 0; i < count; i++) {
+                expanded[i] = items[i];
+            }
+            items = expanded;
+        }
+        items[count] = collectible;
+        count++;
+    }
 
-	@Override
-	public void collect(Collectible collectible) {
-		// TODO: implement
-	}
+    @Override
+    public float getTotalWeight() {
+        if (count > 0) {
+            float total = 0.f;
+            for (int i = 0; i < count; i++) {
+                total += items[i].getWeight();
+            }
+            return total;
+        }
+        return 0.f;
+    }
 
-	@Override
-	public float getTotalWeight() {
-		// TODO: implement
-		return 0.f;
-	}
+    @Override
+    public int getCurrentCount() {
+        if (count > 0) {
+            return count;
+        }
+        return 0;
+    }
 
-	@Override
-	public int getCurrentCount() {
-		// TODO: implement
-		return 0;
-	}
-
-	// Returns the array of Collectibles that is stored in the field of this class
-	public Collectible[] getCollArr() {
-		// TODO: implement
-		return null;
-	}
+    // Returns the array of Collectibles that is stored in the field of this class
+    public Collectible[] getCollArr() {
+        if (items != null) {
+            return items;
+        }
+        return null;
+    }
 }

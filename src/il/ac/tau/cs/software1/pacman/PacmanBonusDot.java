@@ -14,13 +14,17 @@ public class PacmanBonusDot extends PacmanBonus {
 
 	@Override
 	public float getWeight() {
-		// TODO: implement
+		if (this != null) {
+			return 1.0f;
+		}
 		return 0.f;
 	}
 
 	@Override
 	public float getPrice() {
-		// TODO: implement
+		if (this != null) {
+			return 12.0f;
+		}
 		return 0.f;
 	}
 }
